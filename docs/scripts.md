@@ -8,3 +8,5 @@ Starting, restarting, stoping systemd services
 wakeing up device (WOL)
 ## sleep.sh
 sleep mode on devices
+## status.sh
+Checking free space and load average on devices
