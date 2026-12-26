@@ -18,6 +18,7 @@ Run them from this folder, exactly as shown.
 - `./scripts/ssh-test.sh` - checks SSH access to PC1 and macbook. No parameters. "no access" means failure.
 - `./scripts/wakeup.sh PC1` - wakes up the PC and waits until SSH responds.
 - `./scripts/sleep.sh DEVICE` - puts PC1 or macbook to sleep.
+- `./scripts/poweroff.sh PC1` - shuts down PC1 completely. Does not work on macbook.
 - `./scripts/send.sh FILE DEVICE` - sends a file or folder to the `kangaroo` directory in the home folder on PC1 or macbook. Wakes up PC1 if needed. Quote paths that contain spaces.
 - `./scripts/service.sh ACTION docker PC1` - ACTION is start, stop or restart. Docker is the only allowed service. Wakes up PC1 if needed.
 

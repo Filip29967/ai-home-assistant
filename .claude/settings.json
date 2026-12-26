@@ -6,7 +6,8 @@
       "Bash(./scripts/sleep.sh *)",
       "Bash(./scripts/wakeup.sh *)",
       "Bash(./scripts/status.sh)",
-      "Bash(./scripts/ssh-test.sh)"
+      "Bash(./scripts/ssh-test.sh)",
+      "Bash(./scripts/poweroff.sh *)"
     ],
     "deny": [
       "Read(**/*.env)",
