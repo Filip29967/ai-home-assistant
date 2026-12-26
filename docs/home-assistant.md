@@ -5,3 +5,4 @@
 - piper (for tts)
 - whisper (speech to text)
 
+How it talks to the agent: [agent-communcation-with-ha.md](agent-communcation-with-ha.md)

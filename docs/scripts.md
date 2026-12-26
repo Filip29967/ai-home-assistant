@@ -12,3 +12,5 @@ sleep mode on devices
 Checking free space and load average on devices
 ### ttt.sh
 Using claude agent (script is also saved in ~/.local/bin)
+### ttt-ha.sh
+Entry point for Home Assistant, passes the question from ssh to ttt (copy in ~/.local/bin/ttt-ha)
