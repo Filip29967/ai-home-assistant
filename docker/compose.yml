@@ -1,0 +1,25 @@
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    network_mode: host
+    environment:
+      TZ: Europe/Warsaw
+    volumes:
+      - ./dane/homeassistant:/config:Z
+    restart: unless-stopped
+
+  piper:
+    image: rhasspy/wyoming-piper
+    command: --voice pl_PL-gosia-medium
+    ports: ["127.0.0.1:10200:10200"]
+    volumes:
+      - ./dane/piper:/data:Z
+    restart: unless-stopped
+
+  whisper:
+    image: rhasspy/wyoming-whisper
+    command: --model small-int8 --language pl
+    ports: ["127.0.0.1:10300:10300"]
+    volumes:
+      - ./dane/whisper:/data:Z
+    restart: unless-stopped
