@@ -4,7 +4,7 @@ Home Assistant (container on homelab) connects through ssh to homelab itself and
 asks the Claude agent. The answer comes back the same way.
 
 ```
-"ask <question>" in HA Assist
+"ask <question>" in HA Assist (typed, or spoken and transcribed by Whisper)
   -> automation "Ask ttt"
   -> shell_command.ttt (ssh dino@127.0.0.1)
   -> ttt-ha -> ttt -> claude -> scripts/*.sh -> PC1 / macbook

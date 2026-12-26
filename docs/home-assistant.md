@@ -5,4 +5,6 @@
 - piper (for tts)
 - whisper (speech to text)
 
+Whisper and Piper are both set in the "ttt" voice assistant (Polish) in HA.
+
 How it talks to the agent: [agent-communcation-with-ha.md](agent-communcation-with-ha.md)
