@@ -28,7 +28,7 @@ microphone -> Linux Voice Assistant -> Home Assistant -> ssh -> Claude agent -> 
 - Checking free disk space, load and ssh access
 
 ## Planned
-- [ ] Finish hands-free voice on homelab: connect Linux Voice Assistant to Home Assistant, fix the wake word
+- [ ] Finish hands-free voice on homelab: "Hey Jarvis" is detected, the "ttt" assistant still has to be set for the device
 - [ ] Local model on PC1, so not everything has to go through Claude
 - [ ] Small model on homelab for easy things like waking up devices
 - [ ] More options: more services, actions and devices

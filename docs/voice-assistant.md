@@ -38,8 +38,11 @@ cd ~/lva && docker compose up -d
 docker logs lva-linux-voice-assistant-1
 ```
 
+## Connection and wake word
+- LVA is added in Home Assistant through the ESPHome integration, host `<homelab IP>`, port `6053`
+- The wake word is "Hey Jarvis", one of the built-in models, chosen in the device settings in HA.
+  `hey_dell` from `~/lva/.env` has no model, so it is not used
+
 ## To finish
-- [ ] Add LVA in Home Assistant: ESPHome integration, host `<homelab IP>`, port `6053`,
-      then choose the "ttt" assistant for this device
-- [ ] Wake word: `hey_dell` is set, but there is no model for it, so LVA falls back to
-      `okay_nabu`. Either add a custom model or set one of the built-in wake words
+- [ ] Set the "ttt" assistant for the LVA device (or as the preferred one). The default
+      "Home Assistant" assistant has no speech to text or text to speech

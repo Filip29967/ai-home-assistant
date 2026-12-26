@@ -10,7 +10,7 @@ services:
 
   piper:
     image: rhasspy/wyoming-piper
-    command: --voice pl_PL-gosia-medium
+    command: --voice en_GB-cori-medium
     ports: ["127.0.0.1:10200:10200"]
     volumes:
       - ./dane/piper:/data:Z
@@ -18,7 +18,15 @@ services:
 
   whisper:
     image: rhasspy/wyoming-whisper
-    command: --model small-int8 --language pl
+    command:
+      - --model
+      - small-int8
+      - --language
+      - en
+      - --beam-size
+      - "1"
+      - --initial-prompt
+      - "Ask shut down PC1. Ask wake up PC1. Ask put PC1 to sleep. Ask put the MacBook to sleep. Ask restart Docker on PC1. Ask check the status."
     ports: ["127.0.0.1:10300:10300"]
     volumes:
       - ./dane/whisper:/data:Z

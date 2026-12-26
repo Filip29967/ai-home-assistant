@@ -1,0 +1,109 @@
+title: Tripple T
+views:
+  - title: Controls
+    path: controls
+    cards:
+      - type: markdown
+        content: "{{ states('input_text.ttt_result') }}"
+      - type: grid
+        title: PC1
+        columns: 2
+        square: false
+        cards:
+          - type: button
+            name: Wake up PC1
+            icon: mdi:power
+            tap_action:
+              action: perform-action
+              perform_action: script.ttt_button
+              data:
+                cmd: wake_pc1
+                label: Wake up PC1
+          - type: button
+            name: Sleep PC1
+            icon: mdi:sleep
+            tap_action:
+              action: perform-action
+              perform_action: script.ttt_button
+              data:
+                cmd: sleep_pc1
+                label: Sleep PC1
+          - type: button
+            name: Shut down PC1
+            icon: mdi:power-off
+            tap_action:
+              action: perform-action
+              perform_action: script.ttt_button
+              data:
+                cmd: poweroff_pc1
+                label: Shut down PC1
+              confirmation:
+                text: "Shut down PC1?"
+      - type: grid
+        title: General
+        columns: 2
+        square: false
+        cards:
+          - type: button
+            name: Good night
+            icon: mdi:weather-night
+            tap_action:
+              action: perform-action
+              perform_action: script.ttt_button
+              data:
+                cmd: goodnight
+                label: Good night
+              confirmation:
+                text: "Good night?"
+          - type: button
+            name: Sleep MacBook
+            icon: mdi:laptop
+            tap_action:
+              action: perform-action
+              perform_action: script.ttt_button
+              data:
+                cmd: sleep_macbook
+                label: Sleep MacBook
+          - type: button
+            name: Status
+            icon: mdi:information-outline
+            tap_action:
+              action: perform-action
+              perform_action: script.ttt_button
+              data:
+                cmd: status
+                label: Status
+      - type: grid
+        title: Docker on PC1
+        columns: 2
+        square: false
+        cards:
+          - type: button
+            name: Start Docker
+            icon: mdi:play
+            tap_action:
+              action: perform-action
+              perform_action: script.ttt_button
+              data:
+                cmd: docker_start_pc1
+                label: Start Docker
+          - type: button
+            name: Restart Docker
+            icon: mdi:restart
+            tap_action:
+              action: perform-action
+              perform_action: script.ttt_button
+              data:
+                cmd: docker_restart_pc1
+                label: Restart Docker
+          - type: button
+            name: Stop Docker
+            icon: mdi:stop
+            tap_action:
+              action: perform-action
+              perform_action: script.ttt_button
+              data:
+                cmd: docker_stop_pc1
+                label: Stop Docker
+              confirmation:
+                text: "Stop Docker?"

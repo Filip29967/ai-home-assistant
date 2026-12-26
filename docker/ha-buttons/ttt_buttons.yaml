@@ -1,0 +1,42 @@
+# Home Assistant package: runs scripts/ha-button.sh on homelab through ssh
+shell_command:
+  ttt_button: >-
+    ssh -i /config/.ssh/id_buttons -o IdentitiesOnly=yes -o BatchMode=yes
+    -o UserKnownHostsFile=/config/.ssh/known_hosts
+    -o StrictHostKeyChecking=accept-new
+    dino@127.0.0.1 {{ cmd }}
+
+input_text:
+  ttt_result:
+    name: Last result
+    max: 255
+
+script:
+  ttt_button:
+    alias: Tripple T button
+    mode: queued
+    fields:
+      cmd:
+        description: Action name from ha-button.sh
+      label:
+        description: Name shown in the result
+    sequence:
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.ttt_result
+        data:
+          value: "{{ label }}: running..."
+      - action: shell_command.ttt_button
+        data:
+          cmd: "{{ cmd }}"
+        response_variable: res
+        continue_on_error: true
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.ttt_result
+        data:
+          value: >-
+            {% set r = res | default({}, true) %}
+            {% set code = r.returncode | default('no response') %}
+            {% set out = ((r.stdout | default('', true)) ~ ' ' ~ (r.stderr | default('', true))) | trim | replace('\n', ' | ') %}
+            {{ (label ~ ': ' ~ ('OK' if code == 0 else 'error (' ~ code ~ ')') ~ ' ' ~ out) | trim | truncate(250, true) }}
