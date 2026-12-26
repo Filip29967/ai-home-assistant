@@ -1,5 +1,8 @@
 # Voice assistant on homelab
 
+> Turned off for now: the wake word and speech recognition were too unreliable with the built-in
+> microphone. The phone buttons are used instead, see the [README](../README.md).
+
 Homelab (the Dell laptop) is also the voice device: its built-in microphone listens for
 the wake word and its speakers play the answer. This is done by
 [Linux Voice Assistant](https://github.com/OHF-Voice/linux-voice-assistant) (LVA), which

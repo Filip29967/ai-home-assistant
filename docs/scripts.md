@@ -14,3 +14,5 @@ Checking free space and load average on devices
 Using claude agent (script is also saved in ~/.local/bin)
 ### ttt-ha.sh
 Entry point for Home Assistant, passes the question from ssh to ttt (copy in ~/.local/bin/ttt-ha)
+### ha-button.sh
+Entry point for the phone buttons in Home Assistant, allows only a fixed list of actions
