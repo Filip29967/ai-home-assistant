@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./scripts/send.sh *)",
+      "Bash(./scripts/service.sh *)",
+      "Bash(./scripts/sleep.sh *)",
+      "Bash(./scripts/wakeup.sh *)",
+      "Bash(./scripts/status.sh)",
+      "Bash(./scripts/ssh-test.sh)"
+    ],
+    "deny": [
+      "Read(**/*.env)",
+      "Read(**/.env.*)"
+    ]
+  }
+}

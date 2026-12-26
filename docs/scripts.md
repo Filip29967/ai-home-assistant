@@ -10,3 +10,5 @@ wakeing up device (WOL)
 sleep mode on devices
 ## status.sh
 Checking free space and load average on devices
+### ttt.sh
+Using claude agent (script is also saved in ~/.local/bin)
