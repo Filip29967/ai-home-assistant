@@ -8,3 +8,5 @@
 Whisper and Piper are both set in the "ttt" voice assistant (Polish) in HA.
 
 How it talks to the agent: [agent-communcation-with-ha.md](agent-communcation-with-ha.md)
+
+Microphone and speaker on homelab: [voice-assistant.md](voice-assistant.md)
